@@ -1,0 +1,36 @@
+# Build output
+pvvx_bluepill/build/
+.pio/
+**/.pio/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local measurements and application state
+*.csv
+PowerProfiler.ini
+PowerProfiler026/
+wineprefixes/
+backups/
+
+# Experimental firmware variants not part of the working implementation
+diag_usb/
+diag_usb_212/
+diag_usb_hal/
+src/
+platformio.ini
+test.py
+
+# Legacy IDE/debugger local state
+pvvx_bluepill/extra_script.py
+pvvx_bluepill/source/STM32F103/JLinkLog.txt
+pvvx_bluepill/source/STM32F103/JLinkSettings.ini
+pvvx_bluepill/source/STM32F103/*.uvgui*
+pvvx_bluepill/source/STM32F103/*.uvopt*
+pvvx_bluepill/source/STM32F103/*.uvproj*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
