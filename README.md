@@ -22,7 +22,6 @@ Medidor de tensión y corriente basado en un **STM32F103C8/CBT6 (Blue Pill)** y 
 - Selección de un intervalo arrastrando sobre la gráfica.
 - Corriente media, duración y carga en mAh del intervalo seleccionado.
 - Carga acumulada en mAh y energía en mWh durante la sesión.
-- Estimación de autonomía según la capacidad de batería introducida.
 - Exportación CSV.
 
 ## Hardware
@@ -112,7 +111,6 @@ Después hay que cerrar y volver a iniciar sesión. No ejecutes simultáneamente
 4. Conecta la carga.
 5. Ajusta la media móvil y la zona cero si es necesario.
 6. Arrastra sobre la gráfica para seleccionar un intervalo representativo.
-7. Introduce la capacidad nominal de la batería en mAh para estimar la autonomía.
 
 **Limpiar** reinicia la gráfica y los acumulados de sesión. **Descargar CSV** exporta las muestras brutas corregidas por tara; la media móvil y la zona cero son solo transformaciones visuales.
 
@@ -126,16 +124,15 @@ La tara elimina el *offset medio*, pero no el ruido aleatorio. La zona cero conv
 
 Esto mejora la lectura visual sin aumentar la precisión física. Una corriente real dentro de esa zona también se mostrará como cero.
 
-## Estimación de batería
+## Consumo por intervalo
 
-Para el intervalo seleccionado:
+Al seleccionar una zona de la gráfica, el monitor integra la corriente respecto al tiempo:
 
 ```text
 carga [mAh] = integral de corriente [mA] respecto al tiempo [h]
-autonomía [h] = capacidad de batería [mAh] / corriente media [mA]
 ```
 
-Es una estimación. No contempla autodescarga, capacidad útil según temperatura y tasa de descarga, caída de tensión, rendimiento del regulador ni consumo dependiente de la tensión. Para perfiles con sueño y picos, selecciona un intervalo que contenga uno o varios ciclos completos.
+Para perfiles con sueño y picos, selecciona un intervalo que contenga uno o varios ciclos completos.
 
 ## Precisión y límites
 

@@ -69,8 +69,8 @@ d.line((ex,top,ex,bottom), fill=GREEN, width=1)
 # Metric strip
 mx0,my0,mx1,my1=34,708,1406,813
 d.rectangle((mx0,my0,mx1,my1), fill=PANEL, outline=INK, width=1)
-metrics=[('ACUMULADO SESIÓN','0.084216 mAh'),('ENERGÍA SESIÓN','0.277831 mWh'),('INTERVALO','10.19 s'),('MEDIA INTERVALO','18.4312 mA'),('CARGA INTERVALO','0.0521700 mAh'),('AUTONOMÍA ESTIMADA','4.5 días')]
-cell=(mx1-mx0)/6
+metrics=[('ACUMULADO SESIÓN','0.084216 mAh'),('ENERGÍA SESIÓN','0.277831 mWh'),('INTERVALO','10.19 s'),('MEDIA INTERVALO','18.4312 mA'),('CARGA INTERVALO','0.0521700 mAh')]
+cell=(mx1-mx0)/5
 for i,(label,value) in enumerate(metrics):
     x=mx0+i*cell
     if i: d.line((x,my0,x,my1), fill=LINE, width=1)
@@ -78,7 +78,7 @@ for i,(label,value) in enumerate(metrics):
     d.text((x+12,my0+48),value,font=bold(16),fill=INK)
 
 # Controls
-controls=[('PROMEDIO','16'),('ZONA CERO DESDE · mA','−0.025'),('ZONA CERO HASTA · mA','0.025'),('VENTANA GRÁFICA','30 segundos'),('BATERÍA · mAh','2000')]
+controls=[('PROMEDIO','16'),('ZONA CERO DESDE · mA','−0.025'),('ZONA CERO HASTA · mA','0.025'),('VENTANA GRÁFICA','30 segundos')]
 x=34
 for label,value in controls:
     d.text((x,840),label,font=mono(9),fill=MUTED)
