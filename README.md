@@ -4,6 +4,12 @@ Medidor de tensión y corriente basado en un **STM32F103C8/CBT6 (Blue Pill)** y 
 
 ![STM32F103](https://img.shields.io/badge/MCU-STM32F103-03234B) ![INA226](https://img.shields.io/badge/sensor-INA226-006B4F) ![Linux](https://img.shields.io/badge/host-Linux-BBD447)
 
+### Vista previa de la interfaz
+
+![Vista previa ilustrativa del monitor INA226](docs/interfaz-monitor-ejemplo.png)
+
+> **Imagen recreada con datos sintéticos**, no es una captura de una sesión real. Se incluye porque no había hardware conectado al preparar la documentación.
+
 ## Funciones
 
 - Detección automática del dispositivo USB `0483:5740` (`/dev/ttyACM*`).
