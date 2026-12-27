@@ -48,6 +48,12 @@ for i in range(5):
     v=hi-(hi-lo)*i/4
     d.line((left,y,right,y), fill='#d9ddd5', width=1)
     d.text((45,y-8), f'{v:.3f}', font=mono(11), fill=MUTED)
+for i, label in enumerate(('−30 s', '−24 s', '−18 s', '−12 s', '−6 s', 'ahora')):
+    x = left + (right-left)*i/5
+    d.line((x,top,x,bottom), fill='#d9ddd5', width=1)
+    box = d.textbbox((0,0), label, font=mono(11))
+    tx = max(left, min(x-(box[2]-box[0])/2, right-(box[2]-box[0])))
+    d.text((tx,bottom+13), label, font=mono(11), fill=INK)
 # selection band around representative interval
 sx, ex = 625, 1060
 d.rectangle((sx,top,ex,bottom), fill='#e8efc7')
@@ -61,10 +67,10 @@ for i in range(900):
     y=bottom-(value-lo)/(hi-lo)*(bottom-top)
     pts.append((x,y))
 d.line(pts, fill=GREEN, width=3)
-d.text((left,bottom+13), '−30 s', font=mono(11), fill=INK)
-d.text((right-43,bottom+13), 'ahora', font=mono(11), fill=INK)
 d.line((sx,top,sx,bottom), fill=GREEN, width=1)
 d.line((ex,top,ex,bottom), fill=GREEN, width=1)
+d.text((sx-18,top-19), '−17.7 s', font=mono(11), fill=GREEN)
+d.text((ex-18,top-19), '−7.5 s', font=mono(11), fill=GREEN)
 
 # Metric strip
 mx0,my0,mx1,my1=34,708,1406,813
